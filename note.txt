@@ -1,0 +1,49 @@
+#*Reinforcement Learning
+
+# An agent interacts with an environment, takes actions, receives feedback,
+# and learns from experience to improve its future decisions.
+
+
+#*?Agent ?
+    #*recieve info about the current situation
+    #*choose action
+    #*learn from the consequences of its actions
+    #*in this project, the agents is the intelligence controlling the Snake
+#*it recieves info abt what the snake can see in up,down,left,right
+
+#*?env
+    #*is the world which the AGENT Operates
+    #*Its responsibilities include:
+        # - Managing the snake.
+        # - Managing the apples.
+        # - Applying the movement chosen by the agent.
+        # - Detecting collisions.
+        # - Calculating and returning rewards.
+#*the agent choose to move right, the env moves the snake to the right and checks what happens
+#
+#                       *This interaction repeats until the game ends.
+
+#* - Agent: Decides what action to take.
+#* - Environment: Executes the action and handles the game rules.
+            #! STATE AND OBSERVATION
+#* State :describe the current situation from the agents perspective
+#*imagine the snake is about to make a move ,the agent needs the information about its surroundings
+#!     For example:
+            # - Is there a wall ahead?
+            # - Is there a green apple nearby?
+            # - Is there part of the snake's body nearby?
+            # - Is the path empty?
+#* the snake'vision limited in four directions from its head:
+    #* up , down , right left
+#! why these restrictions matter in our agent 
+    #* the env know the entiere board but the agent must make decision using the only permitter 
+                #* snake vision
+#*Env:
+    # knows the complete board
+#* internpreter:
+    # extracts the info visible from the snakes head:
+#*Agent:
+    #recieve  the vision and choose the actions
+
+##? the internpreter act like a bridge between the env and the agent
+
