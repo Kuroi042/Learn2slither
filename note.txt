@@ -84,5 +84,22 @@ the Q-table doesn't automatically transfer what it learned from state_A to state
 choosing down randomly is exploration. 
 When the snake chooses up because it has the highest Q-value, that's exploitation.
 @@@
-## epsilon (ε)
+## epsilon (ε) controls how often the snake explores instead of exploiting
 @@@
+Epsilon-greedy strategy
+epsilon is the probability that the snake will choose a random action inead of best known action
+
+Epsilon [0,1]   exploration %    exploitation %
+1.0                100                  0
+0.8                 80                  20
+0.5                 50                  50
+0.1                 10                  90
+0.0                 0                   100
+
+we set epsilon = 0.2 
+if number < epsilon  exploration 
+else if number > epsilon: exploitation
+
+## Why do we need it?
+At the beginning of training , the snake knows vert kuttke m we generaly want more exploration
+As the training progresses , we can gradually decrease epsilon so the snake relies more on what he learned
