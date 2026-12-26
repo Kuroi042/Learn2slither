@@ -46,4 +46,43 @@
     #recieve  the vision and choose the actions
 
 ##? the internpreter act like a bridge between the env and the agent
+## the q-value : is the quality of the value
+## the state : is what the snake currently sees
+## Action is the movement the agent chooses
+we have :
+    UP: 10
+    Down: -8
+    LEFT: 2
+    RIGHT: 3
+the best known action  in this case is UP 10 because it has the highest Qvalue
 
+#rewards vs Q-value
+reward ==> feedback received immediatly after an action
+Qvalue ==>an estimate how beneficial an action is , considering a future rewards
+
+
+for example moving UP  might give a reward of -1 now but lead to eating an green apple later
+, the action can still have a High Qvalue
+
+!!! The important distinction is that the agent doesn't choose LEFT because it is always good. 
+It chooses LEFT because it has the highest estimated value in this particular state.
+
+Previously, we learned that a Q-value represents how good an action is expected to be in a particular state.
+#the snake encounters many different situation during the game ,
+so we need somewhere to store what it learn abt each situation
+, the qtable may became large , the snake have many states 10000000 * 4action(updownleftright)
+
+the basics of q table , the snake must learn the new state Qlearning seperatly
+for exampe:
+"state_A": {"up": 10, "right": 2, "down": -5, "left": 1}
+when it encounters a "NEW" state_b, we could initiliaze its Q values to zero
+"state_B": {"up": 0, "right": 0, "down": 0, "left": 0}
+the Q-table doesn't automatically transfer what it learned from state_A to state_B
+
+
+!!! exploration then it come the exploitation
+choosing down randomly is exploration. 
+When the snake chooses up because it has the highest Q-value, that's exploitation.
+@@@
+## epsilon (ε)
+@@@

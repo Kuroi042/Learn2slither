@@ -1,0 +1,1 @@
+# Store board size, rewards and default settings.
