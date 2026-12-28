@@ -96,10 +96,82 @@ Epsilon [0,1]   exploration %    exploitation %
 0.1                 10                  90
 0.0                 0                   100
 
-we set epsilon = 0.2 
+we set epsilon = 1--->0 called epsilon decay ep --
 if number < epsilon  exploration 
-else if number > epsilon: exploitation
+else if number > epsilon: exploitation 0
 
 ## Why do we need it?
 At the beginning of training , the snake knows vert kuttke m we generaly want more exploration
 As the training progresses , we can gradually decrease epsilon so the snake relies more on what he learned
+
+Training_stage	Epsilon	Exploration	Exploitation
+Beginning	    1.0 	    100%	    0%
+Early	        0.8	        80%     	20%
+Middle	        0.5	        50%     	50%
+Later	        0.2	        20%     	80%
+End	            0.05	    5%	        95%
+
+even ep  =0.05  we still have 0.0chance of exploring and 0.95 exploitation
+
+
+we have alpha: Learningrate
+- epsilon → controls whether the agent explores or exploits.
+- alpha → controls how strongly the agent learns from new information.
+new_q = old_q + alpha * (target - old_q)
+
+old_q = 4
+reward = 10
+alpha = 0.1
+gamma = 0.9
+max_next_q = -2
+
+target = reward + gamma * max_next_q
+new_q = old_q + alpha * (target - old_q)
+
+
+we use Lr to calculating the new New
+
+### after each state the snake will look at new state , to estimate whether the snake will 
+have good opportunitues after its current move
+for example:
+    snake sees the green apple and move UP
+    it eats the apple and received +10
+    it observer its new state
+    it checks the Qval for the four possibe actions , in the new state
+    it uses the highest Qval to estimate how good is the next opportunieties is
+    ######################################################33
+    ##################   To recap    ######################
+    ########################################################
+    #########################################################
+<>purpose of Qtable:
+the QTable is like a scoreboard where the zero memory snake 
+write down how good each move is , RN every move has a scoreof 0 , because the snake knows shit
+<>purpose of target: 
+think of target as . What 
+
+Our configuration
+
+Parameter Value
+Learning rate (alpha) : 0.1
+Discount factor (gamma) : 0.9
+Green apple : +10
+Red apple : -10
+Nothing : -1
+Game over : -100
+step1 ===> Snake starts in S0
+Qtable:S0
+Action Q-value
+UP 0
+DOWN 0
+LEFT 0
+RIGHT 0
+
+    Target =  reward + (gamma*max_nextq)
+    new_q =   old_q +alpha(target-old_q)
+
+exmaple)
+in episode 1
+the snake S0 moves to S1 , it moves the UP , get reward +10
+    then we calculate the target:
+        target is the score from the move
+        Target =  reward(s1) + (gamma*max_nextq(s1))
