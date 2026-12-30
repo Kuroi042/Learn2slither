@@ -165,13 +165,34 @@ UP 0
 DOWN 0
 LEFT 0
 RIGHT 0
-
+alpha = 0.1$ and gamma = 0.9
     Target =  reward + (gamma*max_nextq)
     new_q =   old_q +alpha(target-old_q)
 
 exmaple)
 in episode 1
-the snake S0 moves to S1 , it moves the UP , get reward +10
-    then we calculate the target:
-        target is the score from the move
-        Target =  reward(s1) + (gamma*max_nextq(s1))
+
+Step 1 (S0 -> UP -> S1, green apple +10):
+target = 10 + (0.9 * 0) = 10
+Q(S0, UP) = 0 + 0.1 * (10 - 0) = 1.0
+
+Step 2 (S1 -> LEFT -> S2, empty -1):
+target = -1 + (0.9 * 0) = -1
+Q(S1, LEFT) = 0 + 0.1 * (-1 - 0) = -0.1
+
+Step 3 (S2 -> RIGHT -> S3, say a red apple -10 or terminal crash):
+max_next_q in S3 is 0 (assuming S3 hasn't been updated yet).
+target = -10 + (0.9 * 0) = -10.
+Q(S2, RIGHT) = 0 + 0.1 * (-10 - 0) = -1.0.
+
+in episode 1
+Q(S0, UP) = 1.0
+Q(S1, LEFT) = -0.1
+Q(S2, RIGHT) = -1.0
+Everything else = 0.0
+
+episode 2
+in episode since the snake is initliazed in random spawn
+
+Step 1 (S0 -> UP -> S1, green apple +10):
+
