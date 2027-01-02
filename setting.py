@@ -1,1 +1,5 @@
-# Store board size, rewards and default settings.
+BOARD_WIDTH	=10
+BOARD_HEIGHT=	10
+INITIAL_SNAKE_LENGTH=3
+GREEN_APPLE_COUNT=2
+RED_APPLE_COUNT	=1

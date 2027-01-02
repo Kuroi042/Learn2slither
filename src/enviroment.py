@@ -1,1 +1,0 @@
-# Manage the board, snake, apples, movement and collisions.
