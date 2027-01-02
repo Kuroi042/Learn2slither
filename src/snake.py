@@ -28,5 +28,6 @@ class Snake:
             self.body.insert(0, new_head)
         return self.body
 snk = Snake(body)
+print("H",body, "T")
 dir = snk.move("UP")
 print(dir)
